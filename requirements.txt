@@ -1,0 +1,25 @@
+definition_version: 2
+entities:
+  Custom_Smoothie_Order_Form:
+    type: streamlit
+    meta:
+      use_mixins:
+        - streamlit_shared
+    identifier:
+      name: IV17JPVKF8ZI9IV7
+      database: SMOOTHIES
+      schema: PUBLIC
+mixins:
+  streamlit_shared:
+    artifacts:
+      - pyproject.toml
+      - Customize_Your_Smoothie.py
+      - .streamlit/config.toml
+    title: Custom Smoothie Order Form
+    query_warehouse: COMPUTE_WH
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    grants:
+      - privilege: USAGE
+        role: SYSADMIN
+        with_grant_option: true
+    main_file: Customize_Your_Smoothie.py
